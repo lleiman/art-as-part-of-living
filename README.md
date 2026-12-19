@@ -1,6 +1,8 @@
-# Art as Part of Living — Luna Selezman
+# Art as Part of Living — White Villa, Bali
 
 [Visit White Villa](https://lleiman.github.io/art-as-part-of-living/) · [Watch the film](https://lleiman.github.io/art-as-part-of-living/#film) · [Listen to Luna](https://lleiman.github.io/art-as-part-of-living/#two-angels) · [Contact Olen in Bali](https://lleiman.github.io/art-as-part-of-living/#contact)
+
+The cover and both portraits are stills from the original footage. Use the arrows on the cover to cycle through five views. Open a photograph to explore the paintings it shows. The installation photographs are at #villa. Both portraits play short film excerpts with optional English and Russian subtitles.
 
 Extract the complete folder. Open index.html in a modern browser to view the exhibition offline. The catalogue, photographs, film, audio guide and fonts are local. Artist and enquiry links use the internet.
 
@@ -12,7 +14,7 @@ The original catalogue is in works.json. Its local copy at the beginning of gall
 
 Italiana and DM Sans are distributed with their respective OFL licences in assets.
 
-Eight paintings share six short recordings. The two orange paintings share a note on colour. Blossom and Winter Blooming share a note on intuition. English and Russian subtitles can be enabled in the video player. The offline captions in index.html mirror the two WebVTT files in assets.
+Eight paintings share six short recordings. The two orange paintings share a note on colour. Blossom and Winter Blooming share a note on intuition. English and Russian subtitles can be enabled in the video player. The offline captions in index.html mirror the corresponding WebVTT files in assets.
 
 Film music
 

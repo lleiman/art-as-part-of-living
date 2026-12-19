@@ -233,6 +233,8 @@ function renderArtwork(w) {
 }
 
 function sync() {
+  if ($('villa-viewer').open) $('villa-viewer').close();
+  if ($('excerpt').open) $('excerpt').close();
   const slug = location.hash.slice(1);
   const work = bySlug.get(slug);
   const show = slug === 'film' ? cinema : work ? viewer : null;
@@ -247,7 +249,7 @@ function sync() {
     if (!show.open) show.showModal();
     document.title = work ? work.name + ' — Luna Selezman' : 'Exhibition film — Art as Part of Living';
   } else {
-    document.title = 'Art as Part of Living — Luna Selezman';
+    document.title = 'Art as Part of Living — White Villa, Bali';
     if (origin && !slug) origin.focus({preventScroll:true});
     origin = null;
   }
@@ -316,3 +318,113 @@ viewer.addEventListener('keydown', event => {
 });
 window.addEventListener('hashchange', sync);
 sync();
+
+const excerpt=$('excerpt'), excerptVideo=excerpt.querySelector('video');
+for (const tile of document.querySelectorAll('.still')) {
+  tile.addEventListener('click',()=>{
+    const role=tile.dataset.role;
+    const person=$(role+'-title').textContent;
+    $('excerpt-name').textContent=person;
+    $('excerpt-role').textContent=role==='artist'?'The artist':'The producer';
+    excerptVideo.setAttribute('aria-label',person+' · film excerpt');
+    excerptVideo.poster=tile.querySelector('img').src;
+    excerptVideo.replaceChildren();
+    excerptVideo.src='assets/'+role+'.mp4';
+    for (const lang of ['en','ru']){
+      const key=role+'-'+lang;
+      const sub=document.createElement('track');
+      Object.assign(sub, {kind:'subtitles',srclang:lang,label:lang==='en'?'English':'Русский'});
+      sub.src=location.protocol==='file:'?URL.createObjectURL(new Blob([localTracks[key]],{type:'text/vtt;charset=utf-8'})):'assets/'+key+'.vtt';
+      excerptVideo.append(sub);
+    }
+    excerpt.showModal();
+    excerptVideo.play().catch(()=>{});
+  });
+}
+excerpt.querySelector('.dismiss').addEventListener('click',()=>excerpt.close());
+excerpt.addEventListener('close',()=>{
+  excerptVideo.pause();
+  for(const el of excerptVideo.querySelectorAll('track')){
+    if(el.src.startsWith('blob:')) URL.revokeObjectURL(el.src);
+  }
+  excerptVideo.replaceChildren();
+  excerptVideo.removeAttribute('src');
+  excerptVideo.load();
+});
+excerpt.addEventListener('click',event=>{
+  if(event.target!==excerpt)return;
+  const b=excerpt.getBoundingClientRect();
+  if(event.clientX<b.left || event.clientX>b.right || event.clientY<b.top || event.clientY>b.bottom)excerpt.close();
+});
+
+const rooms=[{"name": "Luna at White Villa", "slugs": ["winter-blooming", "thought", "blossom"]}, {"name": "The gallery wall", "slugs": ["intimacy", "protection", "two-angels"]}, {"name": "Above the sofa", "slugs": ["winter-blooming"]}, {"name": "Across the room", "slugs": ["thought", "blossom"]}, {"name": "On the landing", "slugs": ["id-ego-superego", "the-touch"]}];
+const stage=$('stage'), fullRoom=$('villa-viewer'), photoBtn=stage.querySelector('.photo-open');
+const images=Array.from(photoBtn.querySelectorAll('img'));
+let coverIndex=0, fullIndex=0;
+const wrapPhoto=i=>(i+rooms.length)%rooms.length;
+const photoCount=i=>number(i+1)+' / '+number(rooms.length);
+function moveCover(i){
+  coverIndex=wrapPhoto(i);
+  images.forEach((node,k)=>{
+    node.parentElement.classList.toggle('front',k===coverIndex);
+    node.parentElement.setAttribute('aria-hidden', String(k!==coverIndex));
+  });
+  stage.querySelector('.index').textContent=photoCount(coverIndex);
+  photoBtn.setAttribute('aria-label','Enlarge photograph · '+rooms[coverIndex].name);
+}
+function showRoom(i){
+  fullIndex=wrapPhoto(i);
+  const photo=rooms[fullIndex];
+  $('location-title').textContent=photo.name;
+  $('photo-plate').src=images[fullIndex].src;
+  $('photo-plate').alt=images[fullIndex].alt;
+  fullRoom.querySelector('.index').textContent=photoCount(fullIndex);
+  $('photo-works').replaceChildren(...photo.slugs.map(slug=>{
+    const link=document.createElement('a');
+    link.href='#'+slug;
+    link.textContent=bySlug.get(slug).name+' ↗';
+    return link;
+  }));
+  if(!fullRoom.open)fullRoom.showModal();
+}
+function photoNav(panel,step){
+  panel.querySelector('.previous-photo').onclick=()=>step(-1);
+  panel.querySelector('.next-photo').onclick=()=>step(1);
+  panel.addEventListener('keydown',e=>{
+    if(!e.metaKey&&!e.altKey&&!e.ctrlKey&&['ArrowLeft','ArrowRight'].includes(e.key)){
+      e.preventDefault();step(e.key==='ArrowLeft'?-1:1);
+    }
+  });
+  let start=null, suppressUntil=0;
+  panel.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  panel.addEventListener('touchend',e=>{
+    if(!start || e.touches.length)return;
+    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+    if(Math.abs(dx)>52 && Math.abs(dx)>Math.abs(dy)*1.5){
+      suppressUntil=performance.now()+360;step(dx<0?1:-1);
+    }
+    start=null;
+  },{passive:true});
+  panel.addEventListener('click',e=>{
+    if(performance.now()<suppressUntil&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
+  },true);
+}
+photoNav(stage,d=>moveCover(coverIndex+d));
+photoNav(fullRoom,d=>showRoom(fullIndex+d));
+let tileOrigin;
+for(const tile of document.querySelectorAll('[data-photo]'))tile.onclick=()=>{tileOrigin=tile;showRoom(+tile.dataset.photo)};
+photoBtn.onclick=()=>{tileOrigin=photoBtn;showRoom(coverIndex)};
+fullRoom.querySelector('.dismiss').onclick=()=>fullRoom.close();
+fullRoom.addEventListener('click',e=>{
+  if(e.target!==fullRoom)return;
+  const b=fullRoom.getBoundingClientRect();
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)fullRoom.close();
+});
+$('photo-works').addEventListener('click',e=>{
+  const link=e.target.closest('a');
+  if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  origin=tileOrigin;fromHash=location.hash;
+  fullRoom.close();
+  location.hash=link.hash;
+});

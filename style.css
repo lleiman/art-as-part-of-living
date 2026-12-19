@@ -13,12 +13,11 @@ p a{text-decoration:underline;text-underline-offset:.19em}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 button{font:inherit;background:none;color:inherit;padding:0;border:none;cursor:pointer}
 .label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.4}
-.cover{display:grid;grid-template-columns:54% 46%;min-height:clamp(640px,98svh,1100px)}
+.cover{display:grid;grid-template-columns:54% 46%;min-height:clamp(640px,100svh,1160px)}
 .cover-copy{padding:clamp(28px,4vw,64px) var(--edge);display:flex;flex-direction:column;justify-content:space-between}
 header,.dateline,.choices,nav,.bar,.switch,.film-links,.actions{display:flex;justify-content:space-between;align-items:center;gap:1em}
 nav{gap:clamp(12px,2.3vw,40px);font-size:10px}
 nav a:hover,footer a:hover,.film-links a:hover{text-decoration:underline;text-underline-offset:5px}
-.artist-name{letter-spacing:.2em;font-size:12px}
 .masthead{padding:54px 0 58px}
 h1{font-size:clamp(64px,9.15vw,185px);line-height:.92;letter-spacing:-.057em}
 .masthead p{font-size:clamp(17px,1.5vw,26px);font-weight:350;line-height:1.45;max-width:31ch;color:var(--muted);margin:1.55em 0 1.9em}
@@ -33,9 +32,6 @@ h1{font-size:clamp(64px,9.15vw,185px);line-height:.92;letter-spacing:-.057em}
 .underlined:hover{color:#697557}
 .dateline{border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:10px}
 .cover-photo{position:relative;overflow:hidden;background:var(--soft)}
-.cover-photo img{position:absolute;height:100%;object-fit:cover;object-position:center 46%}
-.photo-tag{position:absolute;bottom:28px;right:30px;color:white;text-shadow:0 1px 8px #111;font-size:13px;letter-spacing:.04em}
-.photo-tag span{margin-left:7px}
 .section,.portrait{margin:auto;max-width:2100px;padding:clamp(76px,8.5vw,165px) var(--edge)}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:clamp(28px,4vw,65px)}
 .overline{color:var(--muted);margin:0 0 1.3em}
@@ -54,13 +50,6 @@ summary::-webkit-details-marker{display:none}
 summary span::before{content:"+";font:22px Arial}
 details[open] summary span::before{content:"−"}
 details[open]{padding-bottom:38px}
-.portrait{padding-top:0;display:grid;grid-template-columns:1.2fr 1fr;gap:8vw;align-items:center}
-.portrait-photos{display:grid;grid-template-columns:1fr 1fr;gap:1.25vw}
-.portrait-photos a:nth-child(2){margin-top:28%}
-.portrait-photos img{aspect-ratio:2/3;object-fit:cover}
-.portrait h2{margin-bottom:.4em}
-.portrait p:not(.label){max-width:44ch;color:var(--muted);font-size:clamp(16px,1.3vw,23px)}
-.portrait .underlined{margin-top:1.4em}
 footer{display:flex;gap:36px;align-items:start;justify-content:space-between;background:#20251f;color:var(--paper);padding:clamp(56px,6vw,116px) var(--edge)}
 footer h2{font-size:clamp(32px,3.6vw,72px);margin-bottom:18px}
 footer p{color:#bec5b6;font-size:14px}
@@ -92,14 +81,10 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(92dvh - 150px);
 .mid{opacity:.55;padding:0 8px}
 @media(max-width:1020px){
  .cover-copy{padding-inline:4vw}
- .artist-name{font-size:10px}
  nav,.dateline,.choices .label{font-size:9px}
  .primary{padding:16px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 3vw}
  .card-title{font-size:30px}
- .portrait{gap:5vw;grid-template-columns:1fr 1fr}
- .portrait-photos{grid-template-columns:1fr}
- .portrait-photos a:nth-child(2){display:none}
  .text{padding:30px}
  .work-body{grid-template-columns:1fr 1fr}
 }
@@ -107,7 +92,6 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(92dvh - 150px);
  .cover{grid-template-columns:1fr;min-height:auto}
  .cover-copy{padding:24px var(--edge)}
  header{gap:12px}
- .artist-name{letter-spacing:.14em}
  nav{gap:16px}
  .masthead{padding:clamp(40px,7svh,62px) 0 32px}
  h1{font-size:clamp(58px,17.2vw,108px)}
@@ -116,11 +100,8 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(92dvh - 150px);
  .primary{padding:16px 17px}
  .dateline{padding-top:15px}
  .cover-photo{height:clamp(340px,100vw,565px)}
- .photo-tag{right:22px;bottom:20px}
  .section-head,.portrait{display:block}
  .section-head>p{margin-top:20px}
- .portrait-photos{grid-template-columns:1fr 1fr;gap:12px;margin:0 0 32px}
- .portrait-photos a:nth-child(2){display:block;margin-top:20%}
  .grid{gap:28px 14px}
  .card-title{font-size:24px;overflow-wrap:anywhere;margin-top:11px}
  .card-meta{font-size:11px}
@@ -147,7 +128,7 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(92dvh - 150px);
  .primary{padding:14px 10px}
  .choices .label{font-size:8px}
  nav{gap:10px}
- nav,.artist-name{font-size:8px}
+ nav{font-size:8px}
 }
 @media(orientation:landscape) and (max-height:530px){
  #cinema{width:100vw;max-height:100dvh}
@@ -178,7 +159,136 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(92dvh - 150px);
 }
 @media(max-width:380px){
  .cover nav{gap:9px;font-size:8px}
- .cover .artist-name{font-size:9px;letter-spacing:.12em}
 }
 
 #music-credit{font-size:12px;background:#20251f;color:#bec5b6;margin:0;padding:0 var(--edge) 32px;line-height:1.9}#music-credit a{color:#e8eadd}#music-credit a:hover{color:white}
+/* Cover */
+:root{--paper:#f8f6ef;--green:#303a2b;--ink:#252820}
+.cover{grid-template-columns:51.5% 48.5%}
+.cover-copy{padding-block:clamp(30px,4.6vw,78px)}
+.cover nav{justify-content:space-between;width:100%;font-size:clamp(10px,.8vw,14px);letter-spacing:.16em}
+.cover nav a{padding-block:10px}
+.masthead p{max-width:30ch;text-wrap:pretty}
+.choices{gap:clamp(20px,2.4vw,54px)}
+/* Portraits */
+.people,.occasion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,80px);max-width:2100px;padding:0 var(--edge);margin:0 auto}
+.person{scroll-margin-top:6vh}
+.still{width:100%;position:relative;display:block;overflow:hidden;aspect-ratio:1.48;background:#30382f;color:#fff}
+.still img{height:100%;width:100%;object-fit:cover;transition:transform .72s cubic-bezier(.16,.59,.28,1)}
+#artist .still img{object-position:90% 50%}
+.still-control{display:flex;gap:13px;align-items:center;position:absolute;inset:auto 0 0;text-align:left;padding:13% 5% 4.5%;background:linear-gradient(transparent,#0d100bab);font-size:10px}
+.play-token{display:grid;place-items:center;border:1px solid #ffffffa6;border-radius:50%;width:43px;height:43px;transition:background-color .25s}
+.play-token svg{width:11px;margin-left:3px}
+.still:hover img{transform:scale(1.028)}
+.still:hover .play-token{background:var(--paper);color:var(--ink)}
+.clock{margin-left:auto;font-variant-numeric:tabular-nums}
+.person .overline{margin:clamp(24px,2.4vw,49px) 0 12px}
+.person h2,.occasion h2{font-size:clamp(40px,4vw,84px);letter-spacing:-.035em}
+.quotation,.occasion p:not(.label){font-size:clamp(16px,1.34vw,24px);line-height:1.55;max-width:42ch;color:var(--muted);margin:1em 0 0}
+.occasion{padding-block:clamp(56px,6vw,108px) clamp(72px,8vw,165px);margin-top:clamp(48px,6vw,108px);position:relative}
+.occasion:before{content:"";height:1px;background:var(--rule);position:absolute;inset:0 var(--edge) auto}
+.occasion p:not(.label){margin:0 0 1.5em}
+.credits{background:#20251f;color:#f3f1e9;padding:0 var(--edge) 32px;display:flex;gap:20px 44px;flex-wrap:wrap;font-size:14px}
+.credits a{display:flex;gap:11px;align-items:center}
+.credits .label{font-size:10px;color:#bec5b6}
+#excerpt{background:#181b16;color:#faf9f4;width:min(1120px,94vw)}
+#excerpt .bar{border:0;padding-left:30px}
+#excerpt h2{font-size:clamp(25px,2.4vw,40px)}
+@media(max-width:1040px){
+ .cover nav{font-size:9px;letter-spacing:.11em;gap:7px}
+ .choices{gap:15px}
+ .choices .label{letter-spacing:.09em}
+}
+@media(max-width:760px){
+ .cover{grid-template-columns:100%}
+ .cover-copy{padding-block:16px 26px}
+ .cover nav{gap:6px;font-size:9px;letter-spacing:.10em}
+ .cover-photo{height:clamp(375px,113vw,620px)}
+ .masthead{padding:clamp(31px,6svh,54px) 0 30px}
+ .people,.occasion{grid-template-columns:1fr}
+ .people{row-gap:56px}
+ .person h2,.occasion h2{font-size:clamp(42px,10vw,68px)}
+ #excerpt{width:100%;max-height:100dvh}
+ #excerpt .bar{padding-left:18px}
+ .credits{gap:14px;flex-direction:column}
+}
+@media(max-width:360px){
+ .cover nav{font-size:8px;letter-spacing:.05em}
+ .choices{gap:12px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #excerpt{width:100vw;max-height:100dvh}
+ #excerpt .bar{min-height:40px;padding:0 14px}
+}
+@media(prefers-reduced-motion:reduce){.still img{transition:none}}
+@media(min-width:761px) and (max-aspect-ratio:6/5){
+  .cover{min-height:clamp(640px,84vw,100svh)}
+
+}
+@media(max-width:500px){
+  .cover-photo{height:clamp(91vw,calc(100svh - 446px),113vw)}
+}
+/* Photographs at White Villa */
+.cover-photo{background:#686350;isolation:isolate;touch-action:pan-y pinch-zoom}
+.photo-open,.photo-open>span,.photo-open img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+.photo-open{cursor:zoom-in}
+.photo-open:focus-visible,.villa-photo:focus-visible{outline:2px solid var(--paper);outline-offset:-5px}
+.photo-open>span{opacity:0;transition:opacity .55s}
+.photo-open>.front{opacity:1}
+.caption{position:absolute;inset:auto 0 0;color:white;background:linear-gradient(transparent,rgba(18,16,8,.59));display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15% 5% 4% 6%;pointer-events:none}
+.caption>*{pointer-events:auto}
+.visit-room{font-size:15px;padding:10px 0}
+.visit-room span{margin-left:6px}
+.visit-room:hover,.location-foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.photo-controls{display:flex;align-items:center;gap:9px}
+.photo-controls button{min-width:42px;min-height:44px;display:grid;place-items:center}
+.photo-controls button svg{transition:transform .22s ease}
+.previous-photo svg{transform:rotate(180deg)}
+.previous-photo:hover svg{transform:translateX(-3px) rotate(180deg)}
+.next-photo:hover svg{transform:translateX(3px)}
+.index{font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:.13em}
+.villa{padding:clamp(60px,6.5vw,118px) var(--edge) 0;max-width:2100px;margin:auto}
+.villa .section-head>p{max-width:41ch}
+.installation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6vw}
+.villa-photo{display:block;text-align:left;cursor:zoom-in;align-self:start}
+.villa-photo:focus-visible{outline-color:var(--green);outline-offset:4px}
+.installation{display:block;position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
+.installation img{height:100%;object-fit:cover;transition:transform .7s}
+.villa-photo:hover img{transform:scale(1.035)}
+.photo-name{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:14px 0 0;font-size:clamp(14px,1.12vw,19px)}
+.photo-name span{font-size:17px}
+#villa-viewer{width:min(96vw,1400px);max-height:96dvh;background:#1c1f1a;color:#fffdf7;touch-action:pan-y pinch-zoom}
+#villa-viewer .bar{border:0;min-height:54px}
+.photo-full{height:min(70dvh,calc(96dvh - 163px));background:#171a15}
+.photo-full img{height:100%;object-fit:contain}
+.location-foot{display:flex;align-items:center;justify-content:space-between;gap:14px 30px;flex-wrap:wrap;padding:22px 30px 26px}
+#location-title{font-size:clamp(26px,2.5vw,44px);letter-spacing:-.02em}
+#photo-works{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px}
+#photo-works a{white-space:nowrap}
+.people{padding-bottom:0}
+@media(max-width:1050px){
+ .cover nav{font-size:9px;gap:5px;letter-spacing:.08em}
+ .caption{padding-inline:5% 3%}
+ .photo-controls{gap:4px}
+ .visit-room{font-size:14px}
+ .index{font-size:10px}
+ .installation-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 3vw}
+ .installation{aspect-ratio:4/5}
+}
+@media(max-width:760px){
+ .cover nav{font-size:clamp(8px,2.25vw,10.5px)}
+ .location-foot{padding:17px 18px 22px;flex-direction:column;align-items:start}
+ #photo-works{gap:12px 16px;font-size:13px}
+ .photo-full{height:min(63dvh,calc(100dvh - 185px))}
+ #villa-viewer{width:100vw;max-height:100dvh}
+ .photo-name{padding-top:9px;font-size:13px}
+ .photo-name span{font-size:14px}
+ .installation-grid{gap:20px 14px}
+}
+@media(max-width:360px){
+ .cover nav{font-size:7.8px;letter-spacing:.06em}
+ .visit-room{font-size:13px}
+ .photo-name{font-size:11px}
+ .photo-controls{gap:0}
+}
+@media(prefers-reduced-motion:reduce){.photo-open>span,.installation img,.photo-controls button svg{transition:none}}
