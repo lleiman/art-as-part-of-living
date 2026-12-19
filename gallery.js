@@ -357,7 +357,7 @@ excerpt.addEventListener('click',event=>{
   if(event.clientX<b.left || event.clientX>b.right || event.clientY<b.top || event.clientY>b.bottom)excerpt.close();
 });
 
-const rooms=[{"name": "Luna at White Villa", "slugs": ["winter-blooming", "thought", "blossom"]}, {"name": "The gallery wall", "slugs": ["intimacy", "protection", "two-angels"]}, {"name": "Above the sofa", "slugs": ["winter-blooming"]}, {"name": "Across the room", "slugs": ["thought", "blossom"]}, {"name": "On the landing", "slugs": ["id-ego-superego", "the-touch"]}];
+const rooms=[{"name": "Above the sofa", "slugs": ["winter-blooming"]}, {"name": "The gallery wall", "slugs": ["intimacy", "protection", "two-angels"]}, {"name": "Across the room", "slugs": ["thought", "blossom"]}, {"name": "On the landing", "slugs": ["id-ego-superego", "the-touch"]}];
 const stage=$('stage'), fullRoom=$('villa-viewer'), photoBtn=stage.querySelector('.photo-open');
 const images=Array.from(photoBtn.querySelectorAll('img'));
 let coverIndex=0, fullIndex=0;
