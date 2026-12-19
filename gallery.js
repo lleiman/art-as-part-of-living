@@ -329,7 +329,7 @@ for (const tile of document.querySelectorAll('.still')) {
     excerptVideo.setAttribute('aria-label',person+' · film excerpt');
     excerptVideo.poster=tile.querySelector('img').src;
     excerptVideo.replaceChildren();
-    excerptVideo.src='assets/'+role+'.mp4';
+    excerptVideo.src='assets/'+role+'.mp4'+(role==='producer' && location.protocol!=='file:' ? '?v=9' : '');
     for (const lang of ['en','ru']){
       const key=role+'-'+lang;
       const sub=document.createElement('track');
@@ -361,6 +361,7 @@ const rooms=[{"name": "Above the sofa", "slugs": ["winter-blooming"]}, {"name": 
 const stage=$('stage'), fullRoom=$('villa-viewer'), photoBtn=stage.querySelector('.photo-open');
 const slides=Array.from(photoBtn.children);
 const roomStudy=photoBtn.querySelector('.sofa-view');
+if(new URLSearchParams(location.search).get('view')==='sides') roomStudy.classList.add('split');
 const coverRooms=[{name:'Room visualisation',slugs:['two-angels','protection','intimacy']}, ...rooms.slice(1)];
 const installationImages=rooms.map((room,i)=>document.querySelector('[data-photo="'+i+'"] img'));
 let coverIndex=0, fullIndex=0;

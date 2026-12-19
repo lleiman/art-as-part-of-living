@@ -380,3 +380,12 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(92dvh - 150px);
   #photo-works{gap:7px 13px;font-size:12px}
   #photo-works a{padding-block:4px}
 }
+
+/* Keep the original room visible outside the cleared tabletop. */
+.sofa-view .tabletop{
+  -webkit-mask-image:radial-gradient(ellipse 14% 12% at 45.2% 72.2%,#000 69%,transparent 99%);
+  mask-image:radial-gradient(ellipse 14% 12% at 45.2% 72.2%,#000 69%,transparent 99%)
+}
+.sofa-view.split .small-work{
+  left:10.5%;bottom:26.8%;--yaw:-7deg;--lean:20deg;--edge-x:.36cqw
+}
