@@ -6,7 +6,7 @@ The cover is a room preview with Two Angels shown enlarged above the green sofa.
 
 Extract the complete folder. Open index.html in a modern browser to view the exhibition offline. The catalogue, photographs, film, audio guide and fonts are local. Artist and enquiry links use the internet.
 
-The film opens at #film. The paintings in the villa are at #collection. Each painting has its own URL fragment, for example #two-angels. Use the left and right arrows to browse each group. Escape closes the current view.
+The introduction at #project and the cover quotation come from Leo Leiman’s original interview. The introduction is a 30-second edit with no score. The film opens at #film. The paintings in the villa are at #collection. Each painting has its own URL fragment, for example #two-angels. Use the left and right arrows to browse each group. Escape closes the current view.
 
 GitHub Pages serves the static site from the root of the main branch.
 

@@ -442,3 +442,36 @@ $('photo-works').addEventListener('click',e=>{
   fullRoom.close();
   location.hash=link.hash;
 });
+
+(() => {
+  const audio = document.getElementById('project-audio');
+  const button = document.getElementById('play-project');
+  const icon = button.querySelector('path');
+  const playIcon = icon.getAttribute('d');
+  const time = button.querySelector('.listen-duration');
+  const update = () => {
+    const active = !audio.paused && !audio.ended;
+    button.classList.toggle('playing',active);
+    icon.setAttribute('d',active ? 'M3 1h4v14H3zM10 1h4v14h-4z' : playIcon);
+    button.querySelector('.listen-text').textContent = active ? 'Pause' : audio.currentTime && !audio.ended ? 'Resume' : 'Listen to Leo';
+    button.setAttribute('aria-label',(active ? 'Pause' : 'Play') + ' Leo Leiman’s introduction');
+  };
+  button.addEventListener('click', () => {
+    if (!audio.paused) { audio.pause(); return; }
+    audio.play().catch(() => { button.hidden = true; audio.controls = true; });
+  });
+  ['play','pause','ended'].forEach(name => audio.addEventListener(name,update));
+  audio.addEventListener('timeupdate',() => {
+    const t = audio.ended || !audio.currentTime ? 30 : Math.max(0,Math.round(30.2 - audio.currentTime));
+    time.textContent = '00:' + String(t).padStart(2,'0');
+  });
+  document.addEventListener('play',event => {
+    if(event.target !== audio && event.target.matches('audio,video'))audio.pause();
+  },true);
+  document.querySelectorAll('dialog').forEach(dialog => {
+    new MutationObserver(() => { if(dialog.open) audio.pause(); }).observe(dialog,{attributes:true,attributeFilter:['open']});
+  });
+  audio.controls = false;
+  button.hidden = false;
+  update();
+})();
