@@ -359,25 +359,38 @@ excerpt.addEventListener('click',event=>{
 
 const rooms=[{"name": "Above the sofa", "slugs": ["winter-blooming"]}, {"name": "The gallery wall", "slugs": ["intimacy", "protection", "two-angels"]}, {"name": "Across the room", "slugs": ["thought", "blossom"]}, {"name": "On the landing", "slugs": ["id-ego-superego", "the-touch"]}];
 const stage=$('stage'), fullRoom=$('villa-viewer'), photoBtn=stage.querySelector('.photo-open');
-const images=Array.from(photoBtn.querySelectorAll('img'));
+const slides=Array.from(photoBtn.children);
+const roomStudy=photoBtn.querySelector('.sofa-view');
+const coverRooms=[{name:'Room preview · enlarged artwork',slugs:['two-angels']}, ...rooms.slice(1)];
+const installationImages=rooms.map((room,i)=>document.querySelector('[data-photo="'+i+'"] img'));
 let coverIndex=0, fullIndex=0;
 const wrapPhoto=i=>(i+rooms.length)%rooms.length;
 const photoCount=i=>number(i+1)+' / '+number(rooms.length);
 function moveCover(i){
   coverIndex=wrapPhoto(i);
-  images.forEach((node,k)=>{
-    node.parentElement.classList.toggle('front',k===coverIndex);
-    node.parentElement.setAttribute('aria-hidden', String(k!==coverIndex));
+  slides.forEach((node,k)=>{
+    node.classList.toggle('front',k===coverIndex);
+    node.setAttribute('aria-hidden', String(k!==coverIndex));
   });
   stage.querySelector('.index').textContent=photoCount(coverIndex);
-  photoBtn.setAttribute('aria-label','Enlarge photograph · '+rooms[coverIndex].name);
+  photoBtn.setAttribute('aria-label','Enlarge view · '+coverRooms[coverIndex].name);
 }
 function showRoom(i){
   fullIndex=wrapPhoto(i);
-  const photo=rooms[fullIndex];
+  const cover=tileOrigin===photoBtn;
+  const photo=(cover ? coverRooms : rooms)[fullIndex];
   $('location-title').textContent=photo.name;
-  $('photo-plate').src=images[fullIndex].src;
-  $('photo-plate').alt=images[fullIndex].alt;
+  const plate=$('photo-plate');
+  const detail=plate.parentElement;
+  detail.querySelector('.sofa-view')?.remove();
+  plate.hidden=cover && fullIndex===0;
+  if(plate.hidden){
+    detail.append(roomStudy.cloneNode(true));
+  }else{
+    const original=installationImages[fullIndex];
+    plate.src=original.src;
+    plate.alt=original.alt;
+  }
   fullRoom.querySelector('.index').textContent=photoCount(fullIndex);
   $('photo-works').replaceChildren(...photo.slugs.map(slug=>{
     const link=document.createElement('a');

@@ -2,7 +2,7 @@
 
 [Visit White Villa](https://lleiman.github.io/art-as-part-of-living/) · [Watch the film](https://lleiman.github.io/art-as-part-of-living/#film) · [Listen to Luna](https://lleiman.github.io/art-as-part-of-living/#two-angels) · [Contact Olen in Bali](https://lleiman.github.io/art-as-part-of-living/#contact)
 
-The cover shows Winter Blooming above the green sofa. Use the arrows to browse four photographs of the installation. Both portraits are stills from the original footage. Open a photograph to explore the paintings it shows. The installation photographs are at #villa. Both portraits play short film excerpts with optional English and Russian subtitles.
+The cover is a room preview with Two Angels shown enlarged above the green sofa. The painting and the room are separate layers. The installation gallery retains the original photograph of Winter Blooming above the sofa. Use the arrows to browse four photographs of the installation. Both portraits are stills from the original footage. Open a view to explore the paintings it shows. The installation photographs are at #villa. Both portraits play short film excerpts with optional English and Russian subtitles.
 
 Extract the complete folder. Open index.html in a modern browser to view the exhibition offline. The catalogue, photographs, film, audio guide and fonts are local. Artist and enquiry links use the internet.
 
