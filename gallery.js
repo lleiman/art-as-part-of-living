@@ -361,7 +361,7 @@ const rooms=[{"name": "Above the sofa", "slugs": ["winter-blooming"]}, {"name": 
 const stage=$('stage'), fullRoom=$('villa-viewer'), photoBtn=stage.querySelector('.photo-open');
 const slides=Array.from(photoBtn.children);
 const roomStudy=photoBtn.querySelector('.sofa-view');
-const coverRooms=[{name:'Room preview · enlarged artwork',slugs:['two-angels']}, ...rooms.slice(1)];
+const coverRooms=[{name:'Room visualisation',slugs:['two-angels','protection','intimacy']}, ...rooms.slice(1)];
 const installationImages=rooms.map((room,i)=>document.querySelector('[data-photo="'+i+'"] img'));
 let coverIndex=0, fullIndex=0;
 const wrapPhoto=i=>(i+rooms.length)%rooms.length;
