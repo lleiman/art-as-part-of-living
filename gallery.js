@@ -224,7 +224,7 @@ function renderArtwork(w) {
   $('voice').hidden = !recording;
   if (recording) {
     $('voice').querySelector('label').textContent = recording[1];
-    voice.src = 'assets/' + recording[0] + '.m4a';
+    voice.src = 'assets/' + recording[0] + '.m4a' + (location.protocol === 'file:' ? '' : '?v=14');
   } else {
     voice.removeAttribute('src');
   }
@@ -329,7 +329,7 @@ for (const tile of document.querySelectorAll('.still')) {
     excerptVideo.setAttribute('aria-label',person+' · film excerpt');
     excerptVideo.poster=tile.querySelector('img').src;
     excerptVideo.replaceChildren();
-    excerptVideo.src='assets/'+role+'.mp4'+(role==='producer' && location.protocol!=='file:' ? '?v=9' : '');
+    excerptVideo.src='assets/'+role+'.mp4'+(location.protocol!=='file:' ? '?v=14' : '');
     for (const lang of ['en','ru']){
       const key=role+'-'+lang;
       const sub=document.createElement('track');
