@@ -329,7 +329,7 @@ for (const tile of document.querySelectorAll('.still')) {
     excerptVideo.setAttribute('aria-label',person+' · film excerpt');
     excerptVideo.poster=tile.querySelector('img').src;
     excerptVideo.replaceChildren();
-    excerptVideo.src='assets/'+role+'.mp4'+(location.protocol!=='file:' ? '?v=16' : '');
+    excerptVideo.src='assets/'+role+'.mp4'+(location.protocol!=='file:' ? (role==='producer' ? '?v=17' : '?v=16') : '');
     for (const lang of ['en','ru']){
       const key=role+'-'+lang;
       const sub=document.createElement('track');
